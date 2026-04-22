@@ -1,4 +1,5 @@
 toolchain/
 westworkspace/
-wheel_control/build/
+build/
+wheel_control/
 *.code-workspace
