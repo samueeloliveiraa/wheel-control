@@ -1,42 +1,58 @@
 # Wheel Control
 
-Controle de motor DC com Zephyr RTOS na placa FRDM-MCXN947 (NXP).
+DC motor control using Zephyr RTOS on the FRDM-MCXN947 board (NXP).
 
 ## Hardware
 
-- **Placa:** FRDM-MCXN947 (NXP, dual-core Cortex-M33)
-- **Motor:** Motor DC pequeno
-- **Driver:** Transistor BC548 (NPN) + resistor 10kΩ
+- **Board:** FRDM-MCXN947 (NXP, dual-core Cortex-M33)
+- **Motor:** Small DC motor
+- **Driver:** BC548 NPN transistor + 10kΩ resistor
 
-## Como funciona
+## How it works
 
-O pino **D2** (gpio0 p29) alterna HIGH/LOW a cada 2 segundos, controlando o transistor que aciona o motor. O **LED verde onboard** pisca junto para indicar o estado.
+Pin **D2** (gpio0 p29) toggles HIGH/LOW every 2 seconds, switching the transistor that drives the motor. The **onboard green LED** blinks in sync to indicate the current state.
 
-## Circuito
+## Circuit
 
 ```
-5V ──── Motor ──── Coletor (BC548)
-D2 ──[10kΩ]──── Base    (BC548)
-                 Emissor (BC548)
+5V ──── Motor ──── Collector (BC548)
+D2 ──[10kΩ]──── Base      (BC548)
+                 Emitter   (BC548)
                  │
                 GND
 ```
 
-## Build e Flash
+## Build & Flash
 
 ```bash
 west build --board frdm_mcxn947/mcxn947/cpu0 \
-  --build-dir wheel_control/build/primary wheel_control
+  --build-dir build/primary .
 
 west flash --runner linkserver \
-  --build-dir wheel_control/build/primary
+  --build-dir build/primary
 ```
 
-## Estrutura
+## Serial Monitor
+
+```bash
+screen /dev/ttyACM0 115200
+```
+
+Expected output:
 
 ```
-wheel_control/
-├── src/main.c       # Código principal
+Motor control started
+Motor ON
+Motor OFF
+Motor ON
+...
+```
+
+## Project Structure
+
+```
+wheel-control/
+├── src/main.c       # Main application code
 ├── CMakeLists.txt
-└── prj.conf         # Configuração Zephyr
+└── prj.conf         # Zephyr configuration
 ```
