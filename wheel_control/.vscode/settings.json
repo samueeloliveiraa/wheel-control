@@ -1,0 +1,18 @@
+{
+    "zephyr-workbench.westWorkspace": "/home/usuario/Samuel/PESSOAL/wheel-control/westworkspace/full-v4.4",
+    "zephyr-workbench.board": "frdm_mcxn947/mcxn947/cpu0",
+    "zephyr-workbench.toolchain": "zephyr_sdk",
+    "zephyr-workbench.sdk": "/home/usuario/Samuel/PESSOAL/wheel-control/toolchain/zephyr-sdk-1.0.1",
+    "zephyr-workbench.build.pristine": "auto",
+    "zephyr-workbench.build.configurations": [
+        {
+            "name": "primary",
+            "board": "frdm_mcxn947/mcxn947/cpu0",
+            "active": "true"
+        }
+    ],
+    "cmake.configureOnOpen": false,
+    "cmake.enableAutomaticKitScan": false,
+    "C_Cpp.default.compilerPath": "/home/usuario/Samuel/PESSOAL/wheel-control/toolchain/zephyr-sdk-0.17.4/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/primary/compile_commands.json"
+}
